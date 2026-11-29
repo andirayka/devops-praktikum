@@ -1,0 +1,2 @@
+$ docker info --format '{{json .RegistryConfig.InsecureRegistryCIDRs}}'
+["::1/128","127.0.0.0/8"]

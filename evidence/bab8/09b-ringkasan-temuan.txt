@@ -1,0 +1,24 @@
+# Ringkasan temuan image final (trivy-image.json)
+Total temuan per severity: {'LOW': 82, 'HIGH': 53, 'MEDIUM': 84, 'UNKNOWN': 15}
+HIGH/CRITICAL dengan perbaikan: 0
+HIGH/CRITICAL tanpa perbaikan: 13 CVE unik
+Paket terdampak (jumlah CVE tanpa patch): {'libuuid1': 4, 'libblkid1': 4, 'bsdutils': 4, 'liblastlog2-2': 4, 'libmount1': 4, 'libsmartcols1': 4, 'util-linux': 4, 'login': 4, 'mount': 4, 'libacl1': 1, 'libtinfo6': 1, 'ncurses-base': 1, 'libncursesw6': 1, 'ncurses-bin': 1, 'libsqlite3-0': 3, 'openssl': 2, 'openssl-provider-legacy': 2, 'libssl3t64': 2, 'libsystemd0': 1, 'libudev1': 1, 'perl-base': 1}
+
+$ ls reports
+SHA256SUMS
+app-hostconfig.json
+app-image-config.json
+gate-status.txt
+pens-web-1.0.cdx.json
+pens-web-1.0.tar
+scanned-image-id.txt
+trivy-config.txt
+trivy-gate.txt
+trivy-image.json
+trivy-secret.txt
+trivy-version.txt
+
+$ cat trivy-config.txt trivy-secret.txt (ringkas)
+ Dockerfile  dockerfile          0         
+      Target       Type  Secrets 
+ requirements.txt  pip      -    

@@ -1,0 +1,20 @@
+# Latihan 9: app-net internal: true
+ Container andi-devsecops-bab8-app-1 Starting 
+ Container andi-devsecops-bab8-app-1 Started 
+SERVICE   STATUS                    PORTS
+app       Up 10 seconds (healthy)   8080/tcp
+--- docker port ---
+(exit=0)
+--- curl 127.0.0.1:8088 ---
+HTTP 000
+curl exit=7
+--- Internal network? ---
+Internal=true
+--- egress dari container (python, 3 dtk) ---
+urllib.error.URLError: <urlopen error [Errno 101] Network is unreachable>
+--- pemulihan ---
+ Container andi-devsecops-bab8-app-1 Started 
+SERVICE   STATUS                   PORTS
+app       Up 6 seconds (healthy)   127.0.0.1:8088->8080/tcp
+HTTP 200
+Internal=false

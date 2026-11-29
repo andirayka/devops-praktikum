@@ -1,0 +1,11 @@
+# Latihan 1: negative test pids_limit (100) dari dalam container app
+pids.max      = 100
+pids.current  = 6 (sebelum uji, termasuk gunicorn)
+fork ditolak pada proses ke 95 -> BlockingIOError [Errno 11] Resource temporarily unavailable
+pids.current  = 100 (saat limit tercapai)
+pids.current  = 6 (setelah dibersihkan)
+--- aplikasi tetap melayani setelah uji ---
+{"status":"ok"}
+ HTTP 200
+SERVICE   STATUS
+app       Up 38 seconds (healthy)

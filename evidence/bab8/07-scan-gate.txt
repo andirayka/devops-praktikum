@@ -1,0 +1,44 @@
+$ ./scripts/scan-image.sh   (setelah tmpfs trivy 512m)
+
+📣 [34mNotices:[0m
+  - Version 0.76.2 of Trivy is now available, current version is 0.74.0
+
+To suppress version checks, run Trivy scans with the --skip-version-check flag
+
+2026-11-29T16:59:27Z	INFO	[secret] Secret scanning is enabled
+2026-11-29T16:59:27Z	INFO	[secret] Please see https://trivy.dev/docs/v0.74/guide/scanner/secret#recommendation for faster secret detection
+2026-11-29T16:59:27Z	WARN	[pip] Unable to find python `site-packages` directory. License detection is skipped.	err="unable to find path to Python executable"
+2026-11-29T16:59:27Z	INFO	Number of language-specific files	num=1
+2026-11-29T16:59:28Z	INFO	[vuln] Vulnerability scanning is enabled
+2026-11-29T16:59:28Z	INFO	Detected OS	family="debian" version="13.8"
+2026-11-29T16:59:28Z	INFO	[debian] Detecting vulnerabilities...	os_version="13" pkg_num=87
+2026-11-29T16:59:28Z	INFO	Number of language-specific files	num=1
+2026-11-29T16:59:28Z	INFO	[python-pkg] Detecting vulnerabilities...
+2026-11-29T16:59:28Z	WARN	Using severities from other vendors for some vulnerabilities. Read https://trivy.dev/docs/v0.74/guide/scanner/vulnerability#severity-selection for details.
+2026-11-29T16:59:28Z	INFO	Table result includes only package filenames. Use '--format json' option to get the full path to the package file.
+
+[BLOCKED] Temuan HIGH/CRITICAL yang dapat diperbaiki terdeteksi.
+[INFO] Tinjau reports/trivy-gate.txt dan perbarui image.
+exit=1
+
+$ cat gate-status trivy-version scanned-image-id
+BLOCKED
+Version: 0.74.0
+sha256:17533d9a4c858bc978bf116b35bcddb2ab8d3a42fef4c7f532afa9783a7af6e8
+
+sha256sum: reports/SHA256SUMS: No such file or directory
+total 57012
+drwxr-xr-x 14 andirayka andirayka      448 Nov 29  2026 .
+drwxr-xr-x 12 andirayka andirayka      384 Nov 29 23:56 ..
+-rw-r--r--  1 andirayka andirayka        0 Nov 29 23:56 .gitkeep
+-rw-rw-r--  1 andirayka andirayka     1916 Nov 29 23:58 app-hostconfig.json
+-rw-rw-r--  1 andirayka andirayka      914 Nov 29 23:58 app-image-config.json
+-rw-rw-r--  1 andirayka andirayka        8 Nov 29  2026 gate-status.txt
+-rw-rw-r--  1 andirayka andirayka   252801 Nov 29 23:59 pens-web-1.0.cdx.json
+-rw-------  1 andirayka andirayka 55898112 Nov 29 23:59 pens-web-1.0.tar
+-rw-rw-r--  1 andirayka andirayka       72 Nov 29 23:59 scanned-image-id.txt
+-rw-rw-r--  1 andirayka andirayka      628 Nov 29 23:59 trivy-config.txt
+-rw-rw-r--  1 andirayka andirayka    35085 Nov 29 23:59 trivy-gate.txt
+-rw-rw-r--  1 andirayka andirayka  1253587 Nov 29 23:59 trivy-image.json
+-rw-rw-r--  1 andirayka andirayka      518 Nov 29 23:59 trivy-secret.txt
+-rw-rw-r--  1 andirayka andirayka       16 Nov 29 23:59 trivy-version.txt

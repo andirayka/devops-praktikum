@@ -1,6 +1,6 @@
-# Laporan Praktikum DevSecOps Bab 1–7
+# Laporan Praktikum DevSecOps Bab 1–8
 
-> **Status:** praktikum runtime Bab 1–7 lulus. Tujuh PDF per bab yang dipublikasikan lulus verifikasi overlap dan pemeriksaan visual. Bab 5 dipulihkan dari branch `tugas-bab-5`; Bab 6 dan Bab 7 dikerjakan berdasarkan materi dosen Pak Ferry (repo `ferryas-pens/devsecops`).
+> **Status:** praktikum runtime Bab 1–8 lulus. Delapan PDF per bab yang dipublikasikan lulus verifikasi overlap dan pemeriksaan visual. Bab 5 dipulihkan dari branch `tugas-bab-5`; Bab 6, Bab 7, dan Bab 8 dikerjakan berdasarkan materi dosen Pak Ferry (repo `ferryas-pens/devsecops`).
 
 ## Identitas
 
@@ -19,12 +19,13 @@
 5. **Bab 5 — Database Service di Docker: PostgreSQL:** init script, named volume, constraint, healthcheck, backup/restore dengan pg_dump/pg_restore, dan pgAdmin.
 6. **Bab 6 — Centralized Logging dengan Fluent Bit dan PostgreSQL:** Docker fluentd logging driver, penyimpanan JSONB, korelasi `request_id`, dan ketahanan pipeline saat database log mati.
 7. **Bab 7 — Monitoring Resource: Prometheus, cAdvisor, Node Exporter, Grafana:** scrape metrics, recording/alert rule, dashboard Grafana, uji beban CPU, dan negative test alert `TargetDown`.
+8. **Bab 8 — Docker Security: Hardening, Secret, Trivy, dan Private Registry:** image non-root, runtime read-only dengan `cap_drop: ALL`, secret berbasis file, security gate Trivy (BLOCKED lalu remediasi hingga PASS), private registry ber-TLS dan ber-autentikasi, serta sepuluh latihan mandiri.
 
 Topik ini mengikuti ruang lingkup praktikum. Hasil, klaim, dan kesimpulan setiap bab harus berasal dari pekerjaan serta verifikasi Andi sendiri.
 
 ## Materi dosen
 
-Materi ajar Bab 5–7 dari Pak Ferry (repo `ferryas-pens/devsecops`) disalin ke
+Materi ajar Bab 5–8 dari Pak Ferry (repo `ferryas-pens/devsecops`) disalin ke
 [`materi/`](materi/): naskah bab, cheatsheet lab, dan diagram arsitektur. Materi
 ini rujukan; pekerjaan Andi tetap di `lab/babN/`, `evidence/babN/`, dan
 `chapters/babN.md`.
@@ -37,12 +38,12 @@ Aplikasi UTS kelompok (Next.js + MySQL, CI/CD, SAST, DAST) ada di [`axon/`](axon
 
 | Lokasi | Isi dan kegunaan |
 | --- | --- |
-| `chapters/bab1.md`–`chapters/bab7.md` | Sumber Markdown untuk generator. Build penuh memerlukan `bab1.md`–`bab4.md`; `--chapter` membangun satu bab saja (termasuk `bab5.md`–`bab7.md`). |
+| `chapters/bab1.md`–`chapters/bab8.md` | Sumber Markdown untuk generator. Build penuh memerlukan `bab1.md`–`bab4.md`; `--chapter` membangun satu bab saja (termasuk `bab5.md`–`bab8.md`). |
 | `lab/babN/` | Berkas kerja tiap bab, misalnya konfigurasi dan kode/container praktikum. Simpan materi sesuai babnya. |
 | `evidence/babN/` | Bukti milik Andi untuk bab terkait: tangkapan layar dan hasil pemeriksaan yang relevan. Jangan menaruh screenshot orang lain sebagai bukti. |
-| `materi/` | Materi dosen Bab 5–7 (naskah bab, cheatsheet, diagram) dari `ferryas-pens/devsecops`. |
+| `materi/` | Materi dosen Bab 5–8 (naskah bab, cheatsheet, diagram) dari `ferryas-pens/devsecops`. |
 | `assets/` | Aset laporan, termasuk logo PENS yang sudah tersedia di `assets/logo-pens.png`. |
-| `output/babN/` | Tujuh PDF per bab yang dihasilkan `build_report.py` dan dipublikasikan. |
+| `output/babN/` | Delapan PDF per bab yang dihasilkan `build_report.py` dan dipublikasikan. |
 | `output/` | Generator dapat menyimpan PDF gabungan lokal di sini; PDF gabungan sengaja diabaikan dan tidak masuk repo publik. |
 | `renders/` | PNG hasil render verifier (default); artefak render lokal ini diabaikan oleh `.gitignore`. |
 
@@ -50,7 +51,7 @@ Folder `lab/` dan `evidence/` menyimpan konfigurasi serta bukti praktikum milik 
 
 ## Keluaran laporan
 
-PDF yang dipublikasikan adalah tujuh laporan per bab:
+PDF yang dipublikasikan adalah delapan laporan per bab:
 
 | PDF | Halaman |
 | --- | ---: |
@@ -61,8 +62,9 @@ PDF yang dipublikasikan adalah tujuh laporan per bab:
 | [Laporan Bab 5](output/bab5/3126640005_Andi.pdf) | 4 |
 | [Laporan Bab 6](output/bab6/3126640005_Andi.pdf) | 5 |
 | [Laporan Bab 7](output/bab7/3126640005_Andi.pdf) | 5 |
+| [Laporan Bab 8](output/bab8/3126640005_Andi.pdf) | 5 |
 
-Total laporan per bab yang dipublikasikan adalah 36 halaman. Generator tetap mendukung keluaran gabungan sebagai artefak lokal, tetapi bukan bagian dari publikasi ini.
+Total laporan per bab yang dipublikasikan adalah 41 halaman. Generator tetap mendukung keluaran gabungan sebagai artefak lokal, tetapi bukan bagian dari publikasi ini.
 
 ## Lingkungan dan port praktikum
 
@@ -76,8 +78,9 @@ Preflight lokal menemukan Docker Engine siap melalui **Colima dengan Ubuntu 24.0
 | 5 | `15432` (PostgreSQL) dan `15050` (pgAdmin) |
 | 6 | `18086` (portal) dan `24225` (Fluent Bit forward) |
 | 7 | `9090` (Prometheus) dan `3000` (Grafana) |
+| 8 | `8088` (aplikasi) dan `5000` (registry TLS) |
 
-Port Bab 5–7 hanya terikat ke loopback. Periksa ketersediaan port sebelum menjalankan stack. Pertahankan container atau stack pengguna yang sudah berjalan; jangan menghentikannya hanya untuk membebaskan port tanpa persetujuan.
+Port Bab 5–8 hanya terikat ke loopback. Periksa ketersediaan port sebelum menjalankan stack. Pertahankan container atau stack pengguna yang sudah berjalan; jangan menghentikannya hanya untuk membebaskan port tanpa persetujuan.
 
 ## Persiapan dan build
 
@@ -96,13 +99,14 @@ source .venv/bin/activate
 python3 -m pip install -r requirements.txt
 ```
 
-Build penuh memerlukan `chapters/bab1.md` sampai `chapters/bab4.md` dan menghasilkan satu PDF per bab serta satu PDF gabungan lokal. Bab 5–7 dibangun mandiri dengan `--chapter`:
+Build penuh memerlukan `chapters/bab1.md` sampai `chapters/bab4.md` dan menghasilkan satu PDF per bab serta satu PDF gabungan lokal. Bab 5–8 dibangun mandiri dengan `--chapter`:
 
 ```bash
 python3 build_report.py --help
 python3 build_report.py
 python3 build_report.py --chapter chapters/bab5.md
 python3 build_report.py --chapter chapters/bab7.md
+python3 build_report.py --chapter chapters/bab8.md
 ```
 
 Opsi yang tersedia:
@@ -127,7 +131,7 @@ python3 verify_report.py
 python3 verify_report.py output/bab7/3126640005_Andi.pdf renders/bab7
 ```
 
-Tujuh PDF per bab yang dipublikasikan lulus pemeriksaan overlap dengan ambang `8 pt²` dan seluruh halaman berhasil dirender. Render halaman diperiksa secara visual; tidak ditemukan overlap, clipping, atau glyph hitam.
+Delapan PDF per bab yang dipublikasikan lulus pemeriksaan overlap dengan ambang `8 pt²` dan seluruh halaman berhasil dirender. Render halaman diperiksa secara visual; tidak ditemukan overlap, clipping, atau glyph hitam.
 
 ## Referensi, provenance, dan privasi
 

@@ -1,4 +1,4 @@
-# Materi Dosen (Bab 5–7)
+# Materi Dosen (Bab 5–8)
 
 Materi ajar di folder ini berasal dari repo publik dosen pengampu,
 [`ferryas-pens/devsecops`](https://github.com/ferryas-pens/devsecops)
@@ -12,10 +12,12 @@ Materi ajar di folder ini berasal dari repo publik dosen pengampu,
 | `bab-05.md` | Materi Bab 5 — Database Service di Docker: PostgreSQL |
 | `bab-06.md` | Materi Bab 6 — Centralized Logging dengan Fluent Bit dan PostgreSQL |
 | `bab-07.md` | Materi Bab 7 — Monitoring Resource: Prometheus, cAdvisor, Node Exporter, Grafana |
+| `bab-08.md` | Materi Bab 8 — Docker Security: Hardening, Secrets, Trivy, dan Private Registry |
 | `cheatsheets/bab-05-cs.md` | Cheatsheet lab Bab 5 (PostgreSQL, pgAdmin, backup, restore) |
 | `cheatsheets/bab-06-cs.md` | Cheatsheet lab Bab 6 (Fluent Bit, PostgreSQL JSONB) |
 | `cheatsheets/bab-07-cs.md` | Cheatsheet lab Bab 7 (Prometheus, Grafana, alert) |
-| `assets/` | Diagram arsitektur Bab 5–7 dari materi sumber |
+| `cheatsheets/bab-08-cs.md` | Cheatsheet lab Bab 8 (hardening, secret, Trivy, registry; revisi November 2026) |
+| `assets/` | Diagram arsitektur Bab 5–8 dari materi sumber |
 
 ## Penggunaan
 
@@ -31,5 +33,5 @@ materi ini ke `evidence/`.
 - Nilai password sintetis pada contoh `.env`/konfigurasi diganti menjadi
   placeholder `REPLACE_WITH_A_LAB_PASSWORD` agar repo tidak memuat
   credential yang terlihat seperti rahasia. Contoh lain dibiarkan sesuai asli.
-- Repo sumber memuat materi Bab 1–17; hanya Bab 5–7 yang dibawa ke sini karena
+- Repo sumber memuat materi Bab 1–17; hanya Bab 5–8 yang dibawa ke sini karena
   sesuai ruang lingkup pekerjaan saat ini.

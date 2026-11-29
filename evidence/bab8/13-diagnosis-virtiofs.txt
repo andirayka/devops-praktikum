@@ -1,0 +1,18 @@
+# Diagnosis: mengapa mode 0600 tidak memblokir UID 10001 di Colima?
+--- A. file di bind mount virtiofs (lab/bab8/secrets), mode 600 milik UID 501 ---
+600 uid=501 app_secret.txt
+virtiofs rw,relatime
+Unable to find image 'python:3.11.18-slim' locally
+3.11.18-slim: Pulling from library/python
+Digest: sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34
+Status: Downloaded newer image for python:3.11.18-slim
+10001
+BACA: berhasil (mode 600 TIDAK diberlakukan)
+--- B. file di filesystem native VM (/tmp, ext4), mode 600 milik UID 501 ---
+600 uid=501 /tmp/native_secret.txt
+ext4
+10001
+head: cannot open '/s' for reading: Permission denied
+BACA: ditolak (mode 600 diberlakukan)
+mode 444 di filesystem native: BACA berhasil
+pemulihan: 444 app_secret.txt

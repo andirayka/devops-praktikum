@@ -1,0 +1,53 @@
+Docker Bench for Security v1.6.0, commit 154869da6418 (github.com/docker/docker-bench-security), dijalankan di VM Colima (Ubuntu 24.04), dibatasi pada container andi-devsecops-bab8
+
+Kategori           PASS  WARN  NOTE
+Host                  2    13     1
+Daemon               19     8     1
+Image/build           3     2     7
+Runtime              23     5     2
+Operasi keamanan      0     0     0
+Swarm                 9     0     0
+
+## WARN Host
+  - 1.1.3 - Ensure auditing is configured for the Docker daemon (Automated)
+  - 1.1.4 - Ensure auditing is configured for Docker files and directories -/run/containerd (Automated)
+  - 1.1.5 - Ensure auditing is configured for Docker files and directories - /var/lib/docker (Automated)
+  - 1.1.6 - Ensure auditing is configured for Docker files and directories - /etc/docker (Automated)
+  - 1.1.7 - Ensure auditing is configured for Docker files and directories - docker.service (Automated)
+  - 1.1.8 - Ensure auditing is configured for Docker files and directories - containerd.sock (Automated)
+  - 1.1.9 - Ensure auditing is configured for Docker files and directories - docker.socket (Automated)
+  - 1.1.10 - Ensure auditing is configured for Docker files and directories - /etc/default/docker (Automated)
+  - 1.1.11 - Ensure auditing is configured for Dockerfiles and directories - /etc/docker/daemon.json (Automated)
+  - 1.1.12 - 1.1.12 Ensure auditing is configured for Dockerfiles and directories - /etc/containerd/config.toml (Automated)
+  - 1.1.14 - Ensure auditing is configured for Docker files and directories - /usr/bin/containerd (Automated)
+  - 1.1.17 - Ensure auditing is configured for Docker files and directories - /usr/bin/containerd-shim-runc-v2 (Automated)
+  - 1.1.18 - Ensure auditing is configured for Docker files and directories - /usr/bin/runc (Automated)
+## WARN Daemon
+  - 2.2 - Ensure network traffic is restricted between containers on the default bridge (Scored)
+  - 2.9 - Enable user namespace support (Scored)
+  - 2.12 - Ensure that authorization for Docker client commands is enabled (Scored)
+  - 2.13 - Ensure centralized and remote logging is configured (Scored)
+  - 2.14 - Ensure containers are restricted from acquiring new privileges (Scored)
+  - 2.15 - Ensure live restore is enabled (Scored)
+  - 2.16 - Ensure Userland Proxy is Disabled (Scored)
+  - 3.23 - Ensure that the Containerd socket file ownership is set to root:root (Automated)
+## WARN Image/build
+  - 4.1 - Ensure that a user for the container has been created (Automated)
+  - 4.5 - Ensure Content trust for Docker is Enabled (Automated)
+## WARN Runtime
+  - 5.9 - Ensure that only needed ports are open on the container (Manual)
+  - 5.11 - Ensure that the memory usage for containers is limited (Automated)
+  - 5.12 - Ensure that CPU priority is set appropriately on containers (Automated)
+  - 5.27 - Ensure that container health is checked at runtime (Automated)
+  - 5.29 - Ensure that the PIDs cgroup limit is used (Automated)
+
+## Yang menyangkut container lab (detail dari log)
+  [WARN]      * Running as root: andi-devsecops-bab8-registry-1
+  [WARN]      * Port in use: 5000 in andi-devsecops-bab8-registry-1
+  [WARN]      * Port in use: 8088 in andi-devsecops-bab8-app-1
+  [WARN]       * Container running without memory restrictions: andi-devsecops-bab8-registry-1
+  [WARN]       * Container running without CPU restrictions: andi-devsecops-bab8-registry-1
+  [INFO]       * Container no default ulimit override: andi-devsecops-bab8-registry-1
+  [INFO]       * Container no default ulimit override: andi-devsecops-bab8-app-1
+  [WARN]       * Health check not set: andi-devsecops-bab8-registry-1
+  [WARN]       * PIDs limit not set: andi-devsecops-bab8-registry-1
