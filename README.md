@@ -9,7 +9,7 @@
 | [Bab 3 — Jaringan, Penyimpanan, dan Orkestrasi Container](chapters/bab3.md) |
 | [Bab 4 — Web Server, Reverse Proxy, dan TLS](chapters/bab4.md) |
 | [Bab 5 — Database Service di Docker: PostgreSQL](chapters/bab5.md) |
-| [Bab 6 — Centralized Logging dengan Fluent Bit dan PostgreSQL (skenario PMB)](chapters/bab6.md) |
+| [Bab 6 dan PMB — Centralized Logging dengan Fluent Bit dan PostgreSQL](chapters/bab6.md) |
 | [Bab 7 — Monitoring Resource dengan Prometheus, cAdvisor, Node Exporter, dan Grafana](chapters/bab7.md) |
 | [Bab 8 — Docker Security: Hardening, Secret, Trivy, dan Private Registry](chapters/bab8.md) |
 
@@ -30,7 +30,7 @@
 3. **Bab 3 — Docker Network, Volume, Bind Mount, dan Compose:** DNS dan segmentasi jaringan, persistensi data, bind mount/tmpfs, serta orkestrasi multi-container dan healthcheck.
 4. **Bab 4 — Web Service Container: Apache, Nginx, Reverse Proxy, dan TLS:** pemisahan layanan web/API, routing reverse proxy, TLS, pengamanan private key, dan pencatatan akses.
 5. **Bab 5 — Database Service di Docker: PostgreSQL:** init script, named volume, constraint, healthcheck, backup/restore dengan pg_dump/pg_restore, dan pgAdmin.
-6. **Bab 6 — Centralized Logging dengan Fluent Bit dan PostgreSQL:** Docker fluentd logging driver, penyimpanan JSONB, korelasi `request_id`, dan ketahanan pipeline saat database log mati.
+6. **Bab 6 dan PMB — Centralized Logging dengan Fluent Bit dan PostgreSQL:** Docker fluentd logging driver, penyimpanan JSONB, korelasi `request_id`, dan ketahanan pipeline saat database log mati.
 7. **Bab 7 — Monitoring Resource: Prometheus, cAdvisor, Node Exporter, Grafana:** scrape metrics, recording/alert rule, dashboard Grafana, uji beban CPU, dan negative test alert `TargetDown`.
 8. **Bab 8 — Docker Security: Hardening, Secret, Trivy, dan Private Registry:** image non-root, runtime read-only dengan `cap_drop: ALL`, secret berbasis file, security gate Trivy (BLOCKED lalu remediasi hingga PASS), private registry ber-TLS dan ber-autentikasi, serta sepuluh latihan mandiri.
 
