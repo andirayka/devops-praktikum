@@ -1,5 +1,18 @@
 # Laporan Praktikum DevSecOps Bab 1–8
 
+## Daftar isi laporan
+
+| Laporan |
+| --- |
+| [Bab 1 — Fondasi Sosio-Teknis dan Baseline DevSecOps](chapters/bab1.md) |
+| [Bab 2 — Konsep Container dan Praktik Docker](chapters/bab2.md) |
+| [Bab 3 — Jaringan, Penyimpanan, dan Orkestrasi Container](chapters/bab3.md) |
+| [Bab 4 — Web Server, Reverse Proxy, dan TLS](chapters/bab4.md) |
+| [Bab 5 — Database Service di Docker: PostgreSQL](chapters/bab5.md) |
+| [Bab 6 — Centralized Logging dengan Fluent Bit dan PostgreSQL](chapters/bab6.md) |
+| [Bab 7 — Monitoring Resource dengan Prometheus, cAdvisor, Node Exporter, dan Grafana](chapters/bab7.md) |
+| [Bab 8 — Docker Security: Hardening, Secret, Trivy, dan Private Registry](chapters/bab8.md) |
+
 > **Status:** praktikum runtime Bab 1–8 lulus. Laporan per bab tersedia dalam format Markdown di `chapters/`. Bab 5 dipulihkan dari branch `tugas-bab-5`; Bab 6, Bab 7, dan Bab 8 dikerjakan berdasarkan materi dosen Pak Ferry (repo `ferryas-pens/devsecops`).
 
 ## Identitas
@@ -46,21 +59,6 @@ Aplikasi UTS kelompok (Next.js + MySQL, CI/CD, SAST, DAST) ada di [`axon/`](axon
 | `renders/` | PNG hasil render verifier (default); artefak render lokal ini diabaikan oleh `.gitignore`. |
 
 Folder `lab/` dan `evidence/` menyimpan konfigurasi serta bukti praktikum milik Andi. Hasil runtime dan hasil verifikasi PDF dicatat terpisah di bawah.
-
-## Keluaran laporan
-
-Laporan per bab ditulis dalam Markdown:
-
-| Laporan |
-| --- |
-| [Laporan Bab 1](chapters/bab1.md) |
-| [Laporan Bab 2](chapters/bab2.md) |
-| [Laporan Bab 3](chapters/bab3.md) |
-| [Laporan Bab 4](chapters/bab4.md) |
-| [Laporan Bab 5](chapters/bab5.md) |
-| [Laporan Bab 6](chapters/bab6.md) |
-| [Laporan Bab 7](chapters/bab7.md) |
-| [Laporan Bab 8](chapters/bab8.md) |
 
 ## Lingkungan dan port praktikum
 
