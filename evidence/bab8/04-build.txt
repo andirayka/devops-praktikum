@@ -1,0 +1,26 @@
+$ docker compose build --pull app
+#12 3.409 Installing collected packages: markupsafe, itsdangerous, gunicorn, click, blinker, werkzeug, jinja2, Flask
+#12 3.690 Successfully installed Flask-3.1.3 blinker-1.9.0 click-8.5.1 gunicorn-26.2.0 itsdangerous-2.2.0 jinja2-3.1.6 markupsafe-3.0.4 werkzeug-3.1.9
+#12 DONE 3.8s
+
+#14 [runtime 4/5] COPY --from=builder /opt/venv /opt/venv
+#14 DONE 0.2s
+
+#15 [runtime 5/5] COPY --chown=10001:10001 app/app.py ./app.py
+#15 DONE 0.0s
+
+#16 exporting to image
+#16 exporting layers
+#16 exporting layers 0.6s done
+#16 exporting manifest sha256:929851eb23cd100f751fe943c2b399314f2dbc37ccd7254bc0e7bce6f9f1b8f6 done
+#16 exporting config sha256:6bcbc198abf5ea5f7535d9e1c661937ba81b36808b753374121b135a34e154ab done
+#16 exporting attestation manifest sha256:23c1f8fc405579e84d8f26df151dae18b3c4f1149a3decf11ed518ebb6ed75c5 done
+#16 exporting manifest list sha256:17533d9a4c858bc978bf116b35bcddb2ab8d3a42fef4c7f532afa9783a7af6e8 done
+#16 naming to docker.io/library/pens-web:1.0 done
+#16 unpacking to docker.io/library/pens-web:1.0
+#16 unpacking to docker.io/library/pens-web:1.0 0.2s done
+#16 DONE 0.8s
+
+#17 resolving provenance for metadata file
+#17 DONE 0.0s
+ Image pens-web:1.0 Built 

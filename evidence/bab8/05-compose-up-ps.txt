@@ -1,0 +1,31 @@
+$ docker compose up -d app registry; sleep; docker compose ps
+ Network andi-devsecops-bab8_app-net Creating 
+ Network andi-devsecops-bab8_app-net Created 
+ Volume andi-devsecops-bab8_registry-data Creating 
+ Volume andi-devsecops-bab8_registry-data Created 
+ Container andi-devsecops-bab8-registry-1 Creating 
+ Container andi-devsecops-bab8-app-1 Creating 
+ Container andi-devsecops-bab8-app-1 Created 
+ Container andi-devsecops-bab8-registry-1 Created 
+ Container andi-devsecops-bab8-app-1 Starting 
+ Container andi-devsecops-bab8-registry-1 Starting 
+ Container andi-devsecops-bab8-registry-1 Started 
+ Container andi-devsecops-bab8-app-1 Started 
+NAME                             IMAGE            COMMAND                  SERVICE    CREATED         STATUS                   PORTS
+andi-devsecops-bab8-app-1        pens-web:1.0     "gunicorn --bind=0.0…"   app        6 seconds ago   Up 6 seconds (healthy)   127.0.0.1:8088->8080/tcp
+andi-devsecops-bab8-registry-1   registry:3.1.1   "/entrypoint.sh /etc…"   registry   6 seconds ago   Up 6 seconds             127.0.0.1:5000->5000/tcp
+
+$ curl -fsS http://127.0.0.1:8088/ | python3 -m json.tool
+{
+    "gid": 10001,
+    "secret_ready": true,
+    "service": "pens-web",
+    "status": "running",
+    "uid": 10001
+}
+
+registry-1  | time="2026-11-29T16:57:53.654685874Z" level=info msg="providing prometheus metrics on /metrics"
+registry-1  | time="2026-11-29T16:57:53.654917637Z" level=info msg="restricting TLS version to tls1.2 or higher" environment=development go.version=go1.25.9 instance.id=01a2283d-e0f3-7948-8910-e83e27ce663c service=registry version=3.1.1
+registry-1  | time="2026-11-29T16:57:53.654929846Z" level=info msg="restricting TLS cipher suites to: TLS_ECDHE_ECDSA_WITH_AES_256_GCM_SHA384,TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384,TLS_ECDHE_ECDSA_WITH_CHACHA20_POLY1305_SHA256,TLS_ECDHE_RSA_WITH_CHACHA20_POLY1305_SHA256,TLS_ECDHE_ECDSA_WITH_AES_128_GCM_SHA256,TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256,TLS_AES_128_GCM_SHA256,TLS_CHACHA20_POLY1305_SHA256,TLS_AES_256_GCM_SHA384" environment=development go.version=go1.25.9 instance.id=01a2283d-e0f3-7948-8910-e83e27ce663c service=registry version=3.1.1
+registry-1  | time="2026-11-29T16:57:53.65528274Z" level=info msg="debug server listening :5001"
+registry-1  | time="2026-11-29T16:57:53.655503086Z" level=info msg="listening on [::]:5000, tls" environment=development go.version=go1.25.9 instance.id=01a2283d-e0f3-7948-8910-e83e27ce663c service=registry version=3.1.1

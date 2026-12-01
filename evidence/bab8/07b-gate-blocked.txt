@@ -1,0 +1,13 @@
+# Gate BLOCKED pada image pertama (Trivy 0.74.0, Debian 13.8)
+$ cat reports/gate-status.txt
+BLOCKED
+
+# Ringkasan temuan (dari trivy-image.json)
+Total temuan per severity: {'LOW': 85, 'HIGH': 58, 'MEDIUM': 91, 'UNKNOWN': 15}
+HIGH/CRITICAL tanpa perbaikan (tidak ikut gate, --ignore-unfixed): 53 baris, 13 CVE unik
+HIGH/CRITICAL dengan perbaikan (penentu gate): 5
+  CVE-2026-124851 libzstd1 1.5.7+dfsg-1 -> 1.5.7+dfsg-1+deb13u1 | os-pkgs
+  CVE-2026-23949 jaraco.context 5.3.0 -> 6.1.0 | opt/venv/lib/python3.11/site-packages/setuptools/_vendor/jaraco.context-5.3.0.dist-info/METADATA
+  CVE-2026-23949 jaraco.context 5.3.0 -> 6.1.0 | usr/local/lib/python3.11/site-packages/setuptools/_vendor/jaraco.context-5.3.0.dist-info/METADATA
+  CVE-2026-24049 wheel 0.45.1 -> 0.46.2 | opt/venv/lib/python3.11/site-packages/setuptools/_vendor/wheel-0.45.1.dist-info/METADATA
+  CVE-2026-24049 wheel 0.45.1 -> 0.46.2 | usr/local/lib/python3.11/site-packages/setuptools/_vendor/wheel-0.45.1.dist-info/METADATA

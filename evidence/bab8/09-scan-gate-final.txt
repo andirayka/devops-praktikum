@@ -1,0 +1,31 @@
+$ ./scripts/scan-image.sh   (image final)
+2026-11-29T17:00:54Z	INFO	Detected OS	family="debian" version="13.8"
+2026-11-29T17:00:54Z	WARN	Using severities from other vendors for some vulnerabilities. Read https://trivy.dev/docs/v0.74/guide/scanner/vulnerability#severity-selection for details.
+2026-11-29T17:00:54Z	INFO	Detected OS	family="debian" version="13.8"
+2026-11-29T17:00:55Z	WARN	[pip] Unable to find python `site-packages` directory. License detection is skipped.	err="unable to find path to Python executable"
+2026-11-29T17:00:55Z	INFO	Detected OS	family="debian" version="13.8"
+2026-11-29T17:00:55Z	WARN	Using severities from other vendors for some vulnerabilities. Read https://trivy.dev/docs/v0.74/guide/scanner/vulnerability#severity-selection for details.
+[PASS] Security gate lulus.
+[PASS] Laporan, SBOM, dan checksum berhasil dibuat.
+exit=0
+
+$ cat gate-status trivy-version scanned-image-id
+PASS
+Version: 0.74.0
+Vulnerability DB:
+  Version: 2
+  UpdatedAt: 2026-11-29 12:59:24.917854136 +0000 UTC
+  NextUpdate: 2026-11-30 12:59:24.917853727 +0000 UTC
+  DownloadedAt: 2026-11-29 16:59:23.532682558 +0000 UTC
+Check Bundle:
+  Digest: sha256:b591e9190cff4aa4e385b1a25bccfd9ecf178d3c77fd194e1410b7ce7e1df058
+  DownloadedAt: 2026-11-29 16:59:24.055913079 +0000 UTC
+sha256:cbee45b21790c76fc1729a5d7b4282649a0539994adc10a9fa0aff9a84e94277
+
+reports/scanned-image-id.txt: OK
+reports/trivy-version.txt: OK
+reports/trivy-image.json: OK
+reports/pens-web-1.0.cdx.json: OK
+reports/trivy-config.txt: OK
+reports/trivy-secret.txt: OK
+reports/trivy-gate.txt: OK

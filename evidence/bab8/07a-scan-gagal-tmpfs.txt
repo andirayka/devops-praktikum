@@ -1,0 +1,35 @@
+$ ./scripts/scan-image.sh
+ 25365ceb5b73 Extracting 1B
+ 25365ceb5b73 Extracting 1B
+ 25365ceb5b73 Extracting 1B
+ bec689ee1450 Pull complete 0B
+ 25365ceb5b73 Pull complete 0B
+ Image aquasec/trivy:0.74.0 Pulled 
+ Container andi-devsecops-bab8-trivy-run-d4da9a1e9bc5 Creating 
+ Container andi-devsecops-bab8-trivy-run-d4da9a1e9bc5 Created 
+ Container andi-devsecops-bab8-trivy-run-64f38d382caf Creating 
+ Container andi-devsecops-bab8-trivy-run-64f38d382caf Created 
+2026-11-29T16:58:30Z	INFO	[vulndb] Need to update DB
+2026-11-29T16:58:30Z	INFO	[vulndb] Downloading vulnerability DB...
+2026-11-29T16:58:30Z	INFO	[vulndb] Downloading artifact...	repo="mirror.gcr.io/aquasec/trivy-db:2"
+[progress bar unduh DB dipangkas; berhenti di ~64 MiB dari 138,86 MiB]
+2026-11-29T16:58:41Z	FATAL	Fatal error	run error: init error: DB error: failed to download vulnerability DB: OCI artifact error: failed to download vulnerability DB: failed to download artifact from mirror.gcr.io/aquasec/trivy-db:2: oci download error: copy error: write /tmp/trivy-1359885927/oci-download-1924263870/db.tar.gz: no space left on device
+
+exit=1
+
+$ cat gate-status trivy-version scanned-image-id
+cat: reports/gate-status.txt: No such file or directory
+Version: 0.74.0
+sha256:17533d9a4c858bc978bf116b35bcddb2ab8d3a42fef4c7f532afa9783a7af6e8
+
+sha256sum: reports/SHA256SUMS: No such file or directory
+total 54604
+drwxr-xr-x  9 andirayka andirayka      288 Nov 29 23:58 .
+drwxr-xr-x 12 andirayka andirayka      384 Nov 29 23:56 ..
+-rw-r--r--  1 andirayka andirayka        0 Nov 29 23:56 .gitkeep
+-rw-rw-r--  1 andirayka andirayka     1916 Nov 29 23:58 app-hostconfig.json
+-rw-rw-r--  1 andirayka andirayka      914 Nov 29 23:58 app-image-config.json
+-rw-------  1 andirayka andirayka 55898112 Nov 29 23:58 pens-web-1.0.tar
+-rw-rw-r--  1 andirayka andirayka       72 Nov 29 23:58 scanned-image-id.txt
+-rw-rw-r--  1 andirayka andirayka        0 Nov 29 23:58 trivy-image.json
+-rw-rw-r--  1 andirayka andirayka       16 Nov 29 23:58 trivy-version.txt

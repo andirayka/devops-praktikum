@@ -1,0 +1,8 @@
+$ chmod +x scripts/*.sh; bash -n scripts/*.sh; python3 -m py_compile app/app.py; docker compose config --quiet
+bash -n scripts/generate-registry-assets.sh: OK
+bash -n scripts/push-registry.sh: OK
+bash -n scripts/scan-image.sh: OK
+bash -n scripts/verify-hardening.sh: OK
+py_compile app.py: OK
+compose config: OK
+exit=0

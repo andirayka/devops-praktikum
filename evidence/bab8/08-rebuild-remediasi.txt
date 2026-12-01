@@ -1,0 +1,40 @@
+$ docker compose build --pull app   (Dockerfile diremediasi)
+#1 DONE 0.0s
+#2 DONE 0.0s
+#3 DONE 1.2s
+#5 DONE 1.1s
+#6 DONE 0.0s
+#7 DONE 0.0s
+#8 DONE 0.0s
+#12 [runtime 3/6] RUN apt-get update     && apt-get install --no-install-recommends --only-upgrade --yes libzstd1     && rm -rf /var/lib/apt/lists/*     && pip uninstall --yes setuptools
+#13 2.495 Successfully installed Flask-3.1.3 blinker-1.9.0 click-8.5.1 gunicorn-26.2.0 itsdangerous-2.2.0 jinja2-3.1.6 markupsafe-3.0.4 werkzeug-3.1.9
+#13 DONE 2.6s
+#12 [runtime 3/6] RUN apt-get update     && apt-get install --no-install-recommends --only-upgrade --yes libzstd1     && rm -rf /var/lib/apt/lists/*     && pip uninstall --yes setuptools
+#12 4.181   libzstd1
+#12 4.273 Get:1 http://deb.debian.org/debian-security trixie-security/main arm64 libzstd1 arm64 1.5.7+dfsg-1+deb13u1 [266 kB]
+#12 4.699 Preparing to unpack .../libzstd1_1.5.7+dfsg-1+deb13u1_arm64.deb ...
+#12 4.702 Unpacking libzstd1:arm64 (1.5.7+dfsg-1+deb13u1) over (1.5.7+dfsg-1) ...
+#12 4.729 Setting up libzstd1:arm64 (1.5.7+dfsg-1+deb13u1) ...
+#12 5.397 Uninstalling setuptools-79.0.1:
+#12 5.469   Successfully uninstalled setuptools-79.0.1
+#12 DONE 5.5s
+#14 DONE 0.0s
+#15 DONE 0.0s
+#16 DONE 0.0s
+#17 DONE 0.3s
+#18 DONE 0.0s
+ Image pens-web:1.0 Built 
+ Container andi-devsecops-bab8-app-1 Recreate 
+ Container andi-devsecops-bab8-app-1 Recreated 
+ Container andi-devsecops-bab8-app-1 Starting 
+ Container andi-devsecops-bab8-app-1 Started 
+NAME                             IMAGE            COMMAND                  SERVICE    CREATED         STATUS                   PORTS
+andi-devsecops-bab8-app-1        pens-web:1.0     "gunicorn --bind=0.0…"   app        7 seconds ago   Up 6 seconds (healthy)   127.0.0.1:8088->8080/tcp
+andi-devsecops-bab8-registry-1   registry:3.1.1   "/entrypoint.sh /etc…"   registry   2 minutes ago   Up 2 minutes             127.0.0.1:5000->5000/tcp
+{
+    "gid": 10001,
+    "secret_ready": true,
+    "service": "pens-web",
+    "status": "running",
+    "uid": 10001
+}
