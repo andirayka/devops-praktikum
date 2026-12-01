@@ -9,7 +9,7 @@
 | [Bab 3 — Jaringan, Penyimpanan, dan Orkestrasi Container](chapters/bab3.md) |
 | [Bab 4 — Web Server, Reverse Proxy, dan TLS](chapters/bab4.md) |
 | [Bab 5 — Database Service di Docker: PostgreSQL](chapters/bab5.md) |
-| [Bab 6 — Centralized Logging dengan Fluent Bit dan PostgreSQL](chapters/bab6.md) |
+| [Bab 6 — Centralized Logging dengan Fluent Bit dan PostgreSQL (skenario PMB)](chapters/bab6.md) |
 | [Bab 7 — Monitoring Resource dengan Prometheus, cAdvisor, Node Exporter, dan Grafana](chapters/bab7.md) |
 | [Bab 8 — Docker Security: Hardening, Secret, Trivy, dan Private Registry](chapters/bab8.md) |
 

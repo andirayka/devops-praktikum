@@ -1,4 +1,8 @@
-# PMB DevSecOps Laboratory
+# Bab 6 — Lab PMB: Centralized Logging dengan Fluent Bit dan PostgreSQL
+
+> **Keterangan:** folder ini adalah lab **Bab 6** sekaligus skenario **PMB** (Penerimaan Mahasiswa Baru). Keduanya satu paket: tidak ada folder PMB terpisah. Laporannya ada di [`chapters/bab6.md`](../../chapters/bab6.md).
+
+## PMB DevSecOps Laboratory
 
 Aplikasi laboratorium Penerimaan Mahasiswa Baru (PMB) untuk Bab 6 — **Centralized Logging dengan Fluent Bit dan PostgreSQL**. Paket ini menjalankan alur transaksi nyata: pengguna login, mengirim formulir, worker memverifikasi pendaftaran, dan seluruh event aplikasi dikumpulkan dari `stdout` melalui Docker Fluentd logging driver.
 
