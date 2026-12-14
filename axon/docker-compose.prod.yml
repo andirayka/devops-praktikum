@@ -1,3 +1,5 @@
+name: axon-prod
+
 services:
   nginx:
     image: nginx:alpine

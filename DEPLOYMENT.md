@@ -61,6 +61,41 @@ di server.
 Skrip deploy melakukan `git fetch` lalu `git reset --hard origin/<branch>` di folder
 tersebut, jadi jangan menyimpan perubahan yang belum di-commit di sana.
 
+### Menyiapkan folder di VPS (sekali saja)
+
+```bash
+# produksi
+cd /root
+git clone https://github.com/andirayka/devops-praktikum.git devops-praktikum
+cd devops-praktikum && git checkout Deployment
+cp /root/uts-devops/axon/.env axon/.env
+
+# staging
+cd /root
+git clone https://github.com/andirayka/devops-praktikum.git devops-praktikum-staging
+cd devops-praktikum-staging && git checkout Testing
+cp /root/uts-devops/axon/.env axon/.env
+# tambahkan STAGING_PORT=3127 di axon/.env staging
+```
+
+Nama project Compose sudah dikunci di file (`axon-prod` dan `axon-staging`), jadi
+volume database tidak bergantung pada nama folder. Volume produksi lama bernama
+`uts-devops_mysql_prod_data`. Kalau isinya ingin dibawa, salin dulu sebelum deploy
+pertama dari folder baru:
+
+```bash
+docker volume ls | grep mysql_prod_data   # pastikan nama volume lama
+docker volume create axon-prod_mysql_prod_data
+docker run --rm \
+  -v uts-devops_mysql_prod_data:/from \
+  -v axon-prod_mysql_prod_data:/to \
+  alpine cp -a /from/. /to/
+```
+
+Tanpa langkah itu, deploy pertama dari folder baru membuat volume kosong dan
+database diinisialisasi ulang dari `init.sql` (akun yang pernah didaftarkan lewat
+`/register` ikut hilang).
+
 Setiap folder butuh `.env` sendiri di dalam `axon/`:
 
 ```bash

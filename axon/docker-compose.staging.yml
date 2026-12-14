@@ -4,6 +4,8 @@
 # Port default 3127 supaya tidak bentrok dengan produksi (3126) di VPS yang sama.
 # Database memakai volume sendiri, jadi data staging tidak menyentuh produksi.
 
+name: axon-staging
+
 services:
   mysql:
     image: mysql:latest
