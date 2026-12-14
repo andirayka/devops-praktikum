@@ -1,17 +1,37 @@
 name: Axon CI & Deployment Pipeline
 
 on:
+  pull_request:
+    branches:
+      - main
+      - Testing
+      - Deployment
   push:
     branches:
       - main
+      - Testing
+      - Deployment
     paths:
       - "axon/**"
       - ".github/workflows/axon-ci-deploy.yml"
   workflow_dispatch:
+    inputs:
+      deploy:
+        description: "Deploy setelah CI (selain lewat push ke branch)"
+        type: choice
+        options:
+          - none
+          - staging
+          - production
+        default: none
 
 permissions:
   contents: read
   packages: write
+
+concurrency:
+  group: axon-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
   ci:
@@ -76,51 +96,99 @@ jobs:
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
 
-      - name: Build and Push Production Image to GHCR
+      - name: Build and Push Image to GHCR
         uses: docker/build-push-action@v5
         with:
           context: axon
           file: axon/Dockerfile.prod
           push: true
-          tags: ghcr.io/${{ github.repository }}/app:latest
+          tags: |
+            ghcr.io/${{ github.repository }}/app:latest
+            ghcr.io/${{ github.repository }}/app:${{ github.sha }}
           cache-from: type=gha
           cache-to: type=gha,mode=max
 
-  deploy:
-    name: Deploy to Production VPS
+  deploy-staging:
+    name: Deploy to Staging
     needs: ci
-    if: github.event_name == 'workflow_dispatch'
+    if: |
+      (github.event_name == 'push' && github.ref == 'refs/heads/Testing') ||
+      (github.event_name == 'workflow_dispatch' && inputs.deploy == 'staging')
     runs-on: ubuntu-latest
 
     steps:
       - name: Deploy via SSH
         uses: appleboy/ssh-action@v1.2.0
+        env:
+          GHCR_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GHCR_ACTOR: ${{ github.actor }}
         with:
           host: ${{ secrets.VPS_HOST }}
           username: ${{ secrets.VPS_USERNAME }}
           key: ${{ secrets.VPS_SSH_KEY }}
           port: ${{ secrets.VPS_PORT || 22 }}
+          envs: GHCR_TOKEN,GHCR_ACTOR
           script: |
             set -e
-            echo "Entering project directory on VPS..."
-            cd /root/uts-devops
+            echo "Menarik branch Testing di server staging..."
+            cd /root/devops-praktikum-staging
+            git fetch origin Testing
+            git reset --hard origin/Testing
 
-            echo "Pulling latest changes from main branch..."
-            git pull origin main
+            echo "Masuk ke folder aplikasi..."
+            cd axon
 
-            echo "Pulling latest images from registries..."
+            echo "Login GHCR dan menarik image..."
+            echo "$GHCR_TOKEN" | docker login ghcr.io -u "$GHCR_ACTOR" --password-stdin
+            docker compose -f docker-compose.staging.yml pull
+            docker compose -f docker-compose.staging.yml up -d --remove-orphans
+
+            echo "Menerapkan skema database (idempotent)..."
+            docker compose -f docker-compose.staging.yml exec -T mysql sh -c 'mysql -uroot -p"$MYSQL_ROOT_PASSWORD" "$MYSQL_DATABASE"' < database/schema-users.sql
+
+            docker image prune -f
+            echo "Deploy staging selesai."
+
+  deploy-production:
+    name: Deploy to Production
+    needs: ci
+    if: |
+      (github.event_name == 'push' && github.ref == 'refs/heads/Deployment') ||
+      (github.event_name == 'workflow_dispatch' && inputs.deploy == 'production')
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Deploy via SSH
+        uses: appleboy/ssh-action@v1.2.0
+        env:
+          GHCR_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GHCR_ACTOR: ${{ github.actor }}
+        with:
+          host: ${{ secrets.VPS_HOST }}
+          username: ${{ secrets.VPS_USERNAME }}
+          key: ${{ secrets.VPS_SSH_KEY }}
+          port: ${{ secrets.VPS_PORT || 22 }}
+          envs: GHCR_TOKEN,GHCR_ACTOR
+          script: |
+            set -e
+            echo "Menarik branch Deployment di server produksi..."
+            cd /root/devops-praktikum
+            git fetch origin Deployment
+            git reset --hard origin/Deployment
+
+            echo "Masuk ke folder aplikasi..."
+            cd axon
+
+            echo "Login GHCR dan menarik image..."
+            echo "$GHCR_TOKEN" | docker login ghcr.io -u "$GHCR_ACTOR" --password-stdin
             docker compose -f docker-compose.prod.yml pull
-
-            echo "Updating and starting production containers..."
             docker compose -f docker-compose.prod.yml up -d --remove-orphans
 
-            echo "Applying idempotent DB schema updates..."
+            echo "Menerapkan skema database (idempotent)..."
             docker compose -f docker-compose.prod.yml exec -T mysql sh -c 'mysql -uroot -p"$MYSQL_ROOT_PASSWORD" "$MYSQL_DATABASE"' < database/schema-users.sql
 
-            echo "Reloading services with updated configuration..."
+            echo "Memuat ulang layanan dengan konfigurasi baru..."
             docker compose -f docker-compose.prod.yml restart grafana nginx fluent-bit
 
-            echo "Cleaning dangling images on VPS..."
             docker image prune -f
-
-            echo "Deployment successfully completed!"
+            echo "Deploy produksi selesai."
