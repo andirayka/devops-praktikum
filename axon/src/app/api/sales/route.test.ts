@@ -1,4 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
+import { getAuthUser } from "@/lib/auth";
 import { getSalesData, getSalesDataSource } from "@/lib/sales-repository";
 import { GET } from "./route";
 
@@ -7,12 +8,40 @@ vi.mock("@/lib/sales-repository", () => ({
   getSalesDataSource: vi.fn(),
 }));
 
+vi.mock("@/lib/auth", () => ({
+  getAuthUser: vi.fn(),
+}));
+
 const mockGetSalesData = vi.mocked(getSalesData);
 const mockGetSalesDataSource = vi.mocked(getSalesDataSource);
+const mockGetAuthUser = vi.mocked(getAuthUser);
+
+const requestWithToken = () =>
+  new Request("http://localhost/api/sales", {
+    headers: { authorization: "Bearer token-demo" },
+  });
 
 describe("GET /api/sales", () => {
   beforeEach(() => {
     vi.resetAllMocks();
+    mockGetAuthUser.mockReturnValue({
+      id: 1,
+      email: "demo@axon.com",
+      name: "Demo",
+      role: "user",
+    });
+  });
+
+  it("rejects a request without a valid session and never reads the database", async () => {
+    mockGetAuthUser.mockReturnValue(null);
+
+    const response = await GET(requestWithToken());
+
+    expect(response.status).toBe(401);
+    await expect(response.json()).resolves.toEqual({
+      error: "Sesi tidak valid. Silakan masuk kembali.",
+    });
+    expect(mockGetSalesData).not.toHaveBeenCalled();
   });
 
   it("returns sales in the shared contract with the active source", async () => {
@@ -32,7 +61,7 @@ describe("GET /api/sales", () => {
     };
     mockGetSalesData.mockResolvedValue(result);
 
-    const response = await GET();
+    const response = await GET(requestWithToken());
 
     expect(response.status).toBe(200);
     await expect(response.json()).resolves.toEqual(result);
@@ -44,7 +73,7 @@ describe("GET /api/sales", () => {
     );
     mockGetSalesDataSource.mockReturnValue("mysql");
 
-    const response = await GET();
+    const response = await GET(requestWithToken());
     const body = await response.json();
 
     expect(response.status).toBe(503);
@@ -59,7 +88,7 @@ describe("GET /api/sales", () => {
     mockGetSalesData.mockRejectedValue(new Error("configuration detail"));
     mockGetSalesDataSource.mockReturnValue(undefined);
 
-    const response = await GET();
+    const response = await GET(requestWithToken());
 
     expect(response.status).toBe(503);
     await expect(response.json()).resolves.toEqual({

@@ -375,7 +375,19 @@ export default function Home() {
 
     async function loadSales() {
       try {
-        const response = await fetch('/api/sales', { signal: controller.signal });
+        const token = localStorage.getItem(TOKEN_KEY);
+        const response = await fetch('/api/sales', {
+          signal: controller.signal,
+          headers: token ? { Authorization: `Bearer ${token}` } : undefined,
+        });
+
+        if (response.status === 401) {
+          localStorage.removeItem(TOKEN_KEY);
+          localStorage.removeItem(USER_KEY);
+          window.location.replace('/login');
+          return;
+        }
+
         const payload: unknown = await response.json();
         if (controller.signal.aborted) return;
 

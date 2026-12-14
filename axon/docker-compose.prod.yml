@@ -14,7 +14,7 @@ services:
       - grafana
 
   mysql:
-    image: mysql:latest
+    image: mysql:8.4
     container_name: axon-mysql-prod
     restart: unless-stopped
     environment:
@@ -116,7 +116,7 @@ services:
       - /:/rootfs:ro
 
   cadvisor:
-    image: gcr.io/cadvisor/cadvisor:latest
+    image: ghcr.io/google/cadvisor:v0.60.5
     container_name: axon-cadvisor-prod
     restart: unless-stopped
     privileged: true

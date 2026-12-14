@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { getAuthUser } from "@/lib/auth";
 import { getSalesData, getSalesDataSource } from "@/lib/sales-repository";
 import { withMetrics } from "@/lib/with-metrics";
 import { logger } from "@/lib/logger";
@@ -6,7 +7,14 @@ import { logger } from "@/lib/logger";
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
-export const GET = withMetrics("/api/sales", async () => {
+export const GET = withMetrics("/api/sales", async (request: Request) => {
+  if (!getAuthUser(request)) {
+    return NextResponse.json(
+      { error: "Sesi tidak valid. Silakan masuk kembali." },
+      { status: 401 },
+    );
+  }
+
   try {
     const data = await getSalesData();
     logger.info("Sales data fetched successfully", {
