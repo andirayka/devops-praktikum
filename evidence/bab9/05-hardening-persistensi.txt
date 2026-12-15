@@ -1,0 +1,25 @@
+$ docker compose exec app id
+uid=10001(appuser) gid=10001(appgroup) groups=10001(appgroup)
+
+$ docker inspect (app)
+ReadOnly=true CapDrop=["ALL"] Pids=100 Memory=268435456
+
+$ touch /should-fail (root fs)
+touch: cannot touch '/should-fail': Read-only file system
+exit=1
+$ touch /tmp/allowed
+ok
+
+$ psql: SELECT COUNT(*) FROM realm
+2
+$ docker compose restart keycloak
+ Container andi-devsecops-bab9-keycloak-1 Started 
+realm devsecops-lab tetap tersedia setelah restart
+
+$ port db di host
+invalid IP:0
+    ports:
+      - mode: ingress
+--
+    ports:
+      - mode: ingress

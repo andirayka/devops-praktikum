@@ -1,0 +1,4 @@
+$ python3 -I scripts/oidc_client.py  # login Authorization Code + PKCE lewat aplikasi, lalu GET /viewer /admin /audit
+mahasiswa1  viewer=200 admin=403 audit=403
+adminlab    viewer=200 admin=200 audit=403
+auditor1    viewer=403 admin=403 audit=200

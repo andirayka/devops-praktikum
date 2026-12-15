@@ -1,0 +1,7 @@
+$ ./scripts/negative-tests.sh
+PASS: viewer tanpa sesi menghasilkan HTTP 302
+PASS: admin tanpa sesi menghasilkan HTTP 302
+PASS: redirect URI tidak terdaftar ditolak dengan HTTP 400.
+PASS: permintaan tanpa PKCE ditolak (error=invalid_request, code_challenge_method wajib).
+PASS: Direct Access Grant dinonaktifkan dan permintaan ditolak.
+Jumlah kegagalan: 0

@@ -1,0 +1,16 @@
+== Latihan 2: access token 60 detik ==
+PUT accessTokenLifespan=60 -> 204
+sesi Flask awal: /admin -> 200
+access token : exp-iat = 60 detik; roles=['admin', 'viewer']
+id token     : exp-iat = 60 detik
+userinfo dengan access token segar -> 200
+66 detik kemudian:
+  userinfo dengan access token lama -> 401 (kedaluwarsa)
+  Flask /admin dengan cookie sesi lama -> 200 (sesi Flask 900 detik, tidak melihat umur token)
+  login baru tanpa password di browser yang sama -> kode otorisasi diterbitkan: True (sesi SSO Keycloak masih aktif, idle 900 detik)
+pulihkan accessTokenLifespan=300 -> 204
+
+== Latihan 4: callback dengan state acak ==
+state acak + code palsu, sesi login berjalan: HTTP 400 {"error":"oidc_request_rejected"}
+tanpa sesi sama sekali: HTTP 400 {"error":"oidc_request_rejected"}
+sesudahnya /viewer -> 302 (tidak ada sesi terbentuk)

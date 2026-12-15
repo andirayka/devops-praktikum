@@ -1,0 +1,4 @@
+
+== Latihan 5: ID Token diubah satu karakter ==
+asli: VALID (sub terverifikasi)
+diubah 1 karakter: DITOLAK (BadSignatureError: bad_signature: )

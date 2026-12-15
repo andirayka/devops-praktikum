@@ -1,0 +1,30 @@
+== Latihan 3: role lewat group ==
+buat group kelas-a; map role viewer ke group -> 204
+buat user mahasiswa2 tanpa role langsung -> 201
+sebelum masuk group: /viewer -> 403
+tambah ke group kelas-a -> 204
+sesudah masuk group: /viewer -> 200 | /admin -> 403
+role langsung mahasiswa2: ['default-roles-devsecops-lab']
+role efektif mahasiswa2 : ['default-roles-devsecops-lab', 'offline_access', 'uma_authorization', 'viewer']
+role group kelas-a      : ['viewer']
+anggota group kelas-a   : ['mahasiswa2']
+
+== Latihan 8: access review ==
+| User | Group | Role langsung | Role efektif (tanpa bawaan) | Owner | Waktu tinjau | Keputusan |
+| --- | --- | --- | --- | --- | --- | --- |
+| adminlab | - | admin, viewer | admin, viewer | Andi Rayka | 2026-12-15 19:00 WIB | retain (admin diperlukan untuk uji /admin) |
+| auditor1 | - | auditor | auditor | Andi Rayka | 2026-12-15 19:00 WIB | retain (auditor diperlukan untuk Latihan 1) |
+| mahasiswa1 | - | viewer | viewer | Andi Rayka | 2026-12-15 19:00 WIB | retain (viewer sesuai tugas praktikum) |
+| mahasiswa2 | kelas-a | - | viewer | Andi Rayka | 2026-12-15 19:00 WIB | revoke (akun uji Latihan 3, dihapus setelah evidence) |
+
+== Latihan 7: risiko konfigurasi (client uji sementara 'lab-risk') ==
+buat client dengan wildcard redirect, Direct Grant on, fullScopeAllowed=true -> 201
+(a) redirect_uri http://localhost:15000/evil : client wildcard -> HTTP 200 | client eksak flask-app -> HTTP 400
+(b) Direct Grant client lab-risk -> 200 (token terbit; password pengguna dipegang client)
+    Direct Grant client flask-app -> 400 unauthorized_client
+(c) fullScopeAllowed=true : role di access token: ['admin', 'viewer'] | klien lain: []
+    fullScopeAllowed=false (flask-app, scope mapping): role di access token: ['admin', 'viewer'] (dari uji Latihan 2)
+(d) secret bersama: skrip ini menukar kode otorisasi dengan secret flask-app tanpa menjadi aplikasi Flask -> pemegang secret dapat menyamar sebagai aplikasi
+hapus client lab-risk -> 204
+
+hapus user mahasiswa2 -> 204 | hapus group kelas-a -> 204
