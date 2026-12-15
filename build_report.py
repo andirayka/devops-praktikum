@@ -44,12 +44,13 @@ DEFAULT_OUTPUT_DIR = BASE / "output"
 PDF_FILENAME = "3126640005_Andi.pdf"
 LOGO = BASE / "assets" / "logo-pens.png"
 CHAPTERS = (("bab1", "Bab 1"), ("bab2", "Bab 2"), ("bab3", "Bab 3"), ("bab4", "Bab 4"))
-# Bab 5-8 dibangun mandiri lewat --chapter; build penuh tetap Bab 1-4.
+# Bab 5-9 dibangun mandiri lewat --chapter; build penuh tetap Bab 1-4.
 SINGLE_ONLY = {
     "bab5": ("Bab 5", "3126640005_Andi.pdf"),
     "bab6": ("Bab 6", "3126640005_Andi.pdf"),
     "bab7": ("Bab 7", "3126640005_Andi.pdf"),
     "bab8": ("Bab 8", "3126640005_Andi.pdf"),
+    "bab9": ("Bab 9", "3126640005_Andi.pdf"),
 }
 
 PAGE_W, PAGE_H = A4
@@ -599,7 +600,7 @@ def main() -> int:
         chapter_id = chapter_file.stem.casefold()
         chapter_labels = {**dict(CHAPTERS), **{k: v[0] for k, v in SINGLE_ONLY.items()}}
         if chapter_id not in chapter_labels or chapter_file.suffix.casefold() != ".md":
-            raise SystemExit("--chapter harus menunjuk ke bab1.md sampai bab8.md.")
+            raise SystemExit("--chapter harus menunjuk ke bab1.md sampai bab9.md.")
         if not chapter_file.is_file():
             raise SystemExit(f"Berkas bab tidak ditemukan: {chapter_file}")
         content = chapter_file.read_text(encoding="utf-8").strip()

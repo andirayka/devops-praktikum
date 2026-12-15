@@ -1,6 +1,6 @@
-# Laporan Praktikum DevSecOps Bab 1–8
+# Laporan Praktikum DevSecOps Bab 1–9
 
-> **Status:** praktikum runtime Bab 1–8 lulus. Delapan PDF per bab yang dipublikasikan lulus verifikasi overlap dan pemeriksaan visual. Bab 5 dipulihkan dari branch `tugas-bab-5`; Bab 6, Bab 7, dan Bab 8 dikerjakan berdasarkan materi dosen Pak Ferry (repo `ferryas-pens/devsecops`).
+> **Status:** praktikum runtime Bab 1–9 lulus. Delapan PDF per bab yang dipublikasikan lulus verifikasi overlap dan pemeriksaan visual. Bab 5 dipulihkan dari branch `tugas-bab-5`; Bab 6, Bab 7, Bab 8, dan Bab 9 dikerjakan berdasarkan materi dosen Pak Ferry (repo `ferryas-pens/devsecops`).
 
 ## Identitas
 
@@ -20,12 +20,13 @@
 6. **Bab 6 — Centralized Logging dengan Fluent Bit dan PostgreSQL:** Docker fluentd logging driver, penyimpanan JSONB, korelasi `request_id`, dan ketahanan pipeline saat database log mati.
 7. **Bab 7 — Monitoring Resource: Prometheus, cAdvisor, Node Exporter, Grafana:** scrape metrics, recording/alert rule, dashboard Grafana, uji beban CPU, dan negative test alert `TargetDown`.
 8. **Bab 8 — Docker Security: Hardening, Secret, Trivy, dan Private Registry:** image non-root, runtime read-only dengan `cap_drop: ALL`, secret berbasis file, security gate Trivy (BLOCKED lalu remediasi hingga PASS), private registry ber-TLS dan ber-autentikasi, serta sepuluh latihan mandiri.
+9. **Bab 9 — Identity and Access Management dengan Keycloak:** Keycloak dan PostgreSQL di Compose, realm sebagai kode, OIDC Authorization Code Flow dengan PKCE S256 pada aplikasi Flask, RBAC viewer/admin/auditor dengan uji positif dan negatif, serta delapan latihan mandiri.
 
 Topik ini mengikuti ruang lingkup praktikum. Hasil, klaim, dan kesimpulan setiap bab harus berasal dari pekerjaan serta verifikasi Andi sendiri.
 
 ## Materi dosen
 
-Materi ajar Bab 5–8 dari Pak Ferry (repo `ferryas-pens/devsecops`) disalin ke
+Materi ajar Bab 5–9 dari Pak Ferry (repo `ferryas-pens/devsecops`) disalin ke
 [`materi/`](materi/): naskah bab, cheatsheet lab, dan diagram arsitektur. Materi
 ini rujukan; pekerjaan Andi tetap di `lab/babN/`, `evidence/babN/`, dan
 `chapters/babN.md`.
@@ -38,12 +39,12 @@ Aplikasi UTS kelompok (Next.js + MySQL, CI/CD, SAST, DAST) ada di [`axon/`](axon
 
 | Lokasi | Isi dan kegunaan |
 | --- | --- |
-| `chapters/bab1.md`–`chapters/bab8.md` | Sumber Markdown untuk generator. Build penuh memerlukan `bab1.md`–`bab4.md`; `--chapter` membangun satu bab saja (termasuk `bab5.md`–`bab8.md`). |
+| `chapters/bab1.md`–`chapters/bab9.md` | Sumber Markdown untuk generator. Build penuh memerlukan `bab1.md`–`bab4.md`; `--chapter` membangun satu bab saja (termasuk `bab5.md`–`bab9.md`). |
 | `lab/babN/` | Berkas kerja tiap bab, misalnya konfigurasi dan kode/container praktikum. Simpan materi sesuai babnya. |
 | `evidence/babN/` | Bukti milik Andi untuk bab terkait: tangkapan layar dan hasil pemeriksaan yang relevan. Jangan menaruh screenshot orang lain sebagai bukti. |
-| `materi/` | Materi dosen Bab 5–8 (naskah bab, cheatsheet, diagram) dari `ferryas-pens/devsecops`. |
+| `materi/` | Materi dosen Bab 5–9 (naskah bab, cheatsheet, diagram) dari `ferryas-pens/devsecops`. |
 | `assets/` | Aset laporan, termasuk logo PENS yang sudah tersedia di `assets/logo-pens.png`. |
-| `output/babN/` | Delapan PDF per bab yang dihasilkan `build_report.py` dan dipublikasikan. |
+| `output/babN/` | Delapan PDF per bab (Bab 1–8; laporan Bab 9 hanya `chapters/bab9.md`) yang dihasilkan `build_report.py` dan dipublikasikan. |
 | `output/` | Generator dapat menyimpan PDF gabungan lokal di sini; PDF gabungan sengaja diabaikan dan tidak masuk repo publik. |
 | `renders/` | PNG hasil render verifier (default); artefak render lokal ini diabaikan oleh `.gitignore`. |
 
@@ -51,7 +52,7 @@ Folder `lab/` dan `evidence/` menyimpan konfigurasi serta bukti praktikum milik 
 
 ## Keluaran laporan
 
-PDF yang dipublikasikan adalah delapan laporan per bab:
+PDF yang dipublikasikan adalah delapan laporan per bab (Bab 1–8). Laporan Bab 9 dikumpulkan sebagai Markdown di [`chapters/bab9.md`](chapters/bab9.md):
 
 | PDF | Halaman |
 | --- | ---: |
@@ -79,8 +80,9 @@ Preflight lokal menemukan Docker Engine siap melalui **Colima dengan Ubuntu 24.0
 | 6 | `18086` (portal) dan `24225` (Fluent Bit forward) |
 | 7 | `9090` (Prometheus) dan `3000` (Grafana) |
 | 8 | `8088` (aplikasi) dan `5000` (registry TLS) |
+| 9 | `15000` (Flask), `8080` (Keycloak), dan `9000` (management Keycloak); bukan `5000` karena dipakai AirPlay macOS |
 
-Port Bab 5–8 hanya terikat ke loopback. Periksa ketersediaan port sebelum menjalankan stack. Pertahankan container atau stack pengguna yang sudah berjalan; jangan menghentikannya hanya untuk membebaskan port tanpa persetujuan.
+Port Bab 5–9 hanya terikat ke loopback. Periksa ketersediaan port sebelum menjalankan stack. Pertahankan container atau stack pengguna yang sudah berjalan; jangan menghentikannya hanya untuk membebaskan port tanpa persetujuan.
 
 ## Persiapan dan build
 

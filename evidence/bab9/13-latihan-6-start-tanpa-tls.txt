@@ -1,0 +1,4 @@
+$ docker run --rm quay.io/keycloak/keycloak:26.7.2 start   # mode produksi tanpa TLS/hostname
+WARNING: Usage of the default value for the db option in the production profile is deprecated. Please explicitly set the db instead.
+WARNING: With HTTPS not enabled, `proxy-headers` unset, and `hostname-strict=false`, the server is running in an insecure context. Secure contexts are required for full functionality, including cross-origin cookies. Also if you are using a proxy, requests from the proxy to the server will fail CORS checks with 403s because the w
+Key material not provided to setup HTTPS. Please configure your keys/certificates, or if HTTPS access is not needed see the `http-enabled` option. If you meant to start the server in development mode, see the `start-dev` command.
